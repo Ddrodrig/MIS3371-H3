@@ -1,0 +1,326 @@
+/*
+Name: Danelis Rodriguez Urbina
+File: hw3.css
+Date: 11/14/2025
+Version: 4.0
+*/
+/* ===================== 2. Header Styling ===================== */
+header {
+  width: 100%;
+  background-color: #a6ccff33; /* light blue wash */
+  padding: 10px 0;
+  border-bottom: 2px solid #8fb5ef;
+}
+
+/* ===================== 3. Body Styling ===================== */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #a9cdf9; /* soft blue background */
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #0b295b;
+}
+
+/* ===================== 4. Form Styling ===================== */
+form { flex-grow: 1; }
+
+.form-table {
+  margin: 20px auto;
+  border-collapse: separate;
+  border-spacing: 14px 14px;
+  max-width: 1100px;
+  background: #a9cdf9;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* ===================== 5. Heading Styles ===================== */
+h1, h2 {
+  text-align: center;
+  font-weight: bold;
+  color: #0b295b;
+}
+
+/* ===================== 6. Main Content Styling ===================== */
+main { text-align: center; font-weight: normal; }
+
+/* ===================== 7. Image Alignment ===================== */
+.image { text-align: left; }
+
+/* ===================== 8. Table Cell Helpers ===================== */
+.td1 { text-align: right; font-family: "Optima", sans-serif; }
+.left-align  { text-align: left; }
+.right-align { text-align: right; }
+.center-align{ text-align: center; }
+
+/* ===================== 9. Table Header Styling ===================== */
+th {
+  text-align: center;
+  font-weight: 600;
+  color: #0b295b;
+}
+
+/* ===================== 10. Footer Styling ===================== */
+footer {
+  width: 100%;
+  background-color: #b7cff6;
+  border-top: 2px solid #8fb5ef;
+  height: 2rem;
+  padding: 10px 0;
+}
+
+/* ===================== 11. Footer Text Styling ===================== */
+#footer {
+  text-align: right;
+  font-family: "Optima", "Segoe UI", sans-serif;
+  margin-right: 10px;
+  color: #0b295b;
+}
+
+/* ===================== 12. Label Styling ===================== */
+label {
+  text-align: right;
+  font-family: "Optima", sans-serif;
+}
+
+/* ===================== 13. Input Field Styling ===================== */
+input {
+  text-align: left;
+  font-family: "Optima", sans-serif;
+  border: 2px solid #8fb5ef;
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: #d7e7ff;
+}
+
+/* ===================== 14. Textarea Styling ===================== */
+textarea {
+  text-align: left;
+  font-family: "Optima", sans-serif;
+  border: 2px solid #8fb5ef;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #d7e7ff;
+}
+
+/* ===================== 15. Today's Date Styling ===================== */
+#today {
+  color: #0b295b;
+}
+
+/* ===================== 16. Paragraph Styling ===================== */
+p {
+  text-align: right;
+  color: #0b295b;
+}
+
+/* ===== Links (normal/visited/hover) ===== */
+a {
+  color: #0b295b;
+  text-decoration: none;
+}
+a:visited {
+  color: #4c1d95;
+}
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+/* ===== Attribute selectors (match HW2 field names) ===== */
+input[name="zcode"] {
+  width: 160px;
+}
+input[name="mini"] {
+  text-transform: uppercase;
+  text-align: center;
+  width: 40px;
+}
+
+/* ===== Helper class ===== */
+.inline {
+  margin-left: 8px;
+}
+
+/* ================= HW3 ADD-ONS ================= */
+
+/* Inline validation messages */
+.error {
+  color: #c62828;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 4px 0 0 2px;
+  display: block;
+}
+
+/* Live password hints box */
+.pword-message {
+  text-align: right;
+  font-family: inherit;
+  font-weight: 500;
+  position: relative;
+  left: 0;              /* keep it aligned with form */
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 20px;
+  color: #0b295b;
+  line-height: 1.35;
+  max-width: 1100px;
+  margin: 0 auto 10px;
+}
+.pword-message span {
+  display: inline-block;
+  transition: color 0.15s ease;
+}
+.pword-message span:empty {
+  display: none;
+}
+
+/* ===== Buttons: Validate / Review / Submit ===== */
+
+#validate {
+  margin-top: 8px;
+  background: #8fb5ef;
+  color: #0b295b;
+  border: 2px solid #0b295b;
+  border-radius: 10px;
+  padding: 6px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#validate:hover {
+  background: #a6ccff;
+}
+
+#submit {
+  margin-top: 8px;
+  margin-left: 6px;
+  background: #4c8be8;
+  color: #ffffff;
+  border: 2px solid #0b295b;
+  border-radius: 10px;
+  padding: 6px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#submit:disabled {
+  background: #c0d4f5;
+  color: #5f6b88;
+  cursor: not-allowed;
+}
+
+/* Review button */
+#review {
+  margin-top: 8px;
+  margin-left: 6px;
+  background: #8fb5ef;
+  color: #0b295b;
+  border: 2px solid #0b295b;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#review:hover {
+  background: #a6ccff;
+}
+
+/* ================= Alert Box (overlay) ================= */
+
+#alert-box {
+  display: none; /* hidden by default */
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.25); /* soft dark overlay */
+}
+
+/* Content area of alert */
+#alert-content {
+  background-color: #ffffff;
+  border-radius: 10px;
+  width: 320px;
+  margin: 140px auto 0;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  border: 1px solid #9aa6c7;
+}
+
+/* Alert heading text */
+#alert-content h4 {
+  font-size: 18px;
+  text-align: center;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-weight: normal;
+  margin: 0 0 10px;
+  color: #0b295b;
+}
+
+/* OK button inside alert */
+#close-alert {
+  background-color: #355c9d;
+  border-width: 1px;
+  border-style: solid;
+  color: #ffffff;
+  border-color: #355c9d;
+  font-size: 14px;
+  font-weight: bold;
+  height: 32px;
+  width: 80px;
+  border-radius: 16px;
+  cursor: pointer;
+  margin-top: 6px;
+  text-align: center;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* ================= Review Output Table ================= */
+
+table.output,
+tr.output,
+td.output {
+  width: 600px;
+  margin: 20px auto;
+  background: #d7e7ff;
+  padding: 10px;
+  border-spacing: 2px;
+  border-radius: 20px;
+  color: #0b295b;
+  font-family: "Optima", sans-serif;
+  font-size: 0.95rem;
+  box-shadow: 0 0 10px rgba(11, 41, 91, 0.15);
+}
+
+table.output th {
+  text-align: center;
+  background: #8fb5ef;
+  color: #0b295b;
+  padding: 10px;
+  border-radius: 14px 14px 0 0;
+  letter-spacing: 0.3px;
+}
+
+table.output td {
+  padding: 8px 12px;
+  background: #eff6ff;
+  border-radius: 10px;
+}
+
+table.output tr:nth-child(even) td {
+  background: #e1ecff;
+}
+
+/* individual data cells if you use td.outputdata in JS */
+td.outputdata {
+  padding: 6px 10px;
+}

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<!--
+Name: Danelis Rodriguez Urbina
+File: hw3.html
+Date: 11/14/2025
+Version: 4.0
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Vital Point Health Care — Patient Registration</title>
+  <link rel="stylesheet" href="./hw3.css">
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <table width="100%" class="banner-table">
+      <tr>
+        <td width="20%" valign="top" class="left-align">
+          <img src="logo.png" alt="Vital Point Health Care Logo" width="90" id="logo">
+        </td>
+        <td class="center-align">
+          <h1>Patient Registration Form</h1>
+        </td>
+        <td width="20%" valign="bottom" class="right-align">
+          <p>Date: <span id="today"></span></p>
+        </td>
+      </tr>
+    </table>
+  </header>
+  <hr>
+
+  <!-- ===== FORM START ===== -->
+  <form action="thankyou.html" id="patientForm" novalidate>
+    <table width="96%" cellpadding="6" class="form-table">
+      <colgroup>
+        <col class="c-label"><col class="c-field">
+        <col class="c-label"><col class="c-field">
+      </colgroup>
+
+      <!-- Create Account -->
+      <tr><td colspan="4" class="left-align"><strong>Create Account</strong></td></tr>
+      <tr>
+        <td class="right-align"><label for="uid">User ID:</label></td>
+        <td>
+          <input
+            type="text"
+            id="uid"
+            name="uid"
+            minlength="5"
+            maxlength="20"
+            required
+            title="5-30 chars; letters, digits, _ or -; cannot start with a digit"
+            pattern="^(?!\d)[A-Za-z0-9_-]{5,20}$"
+            onblur="validateUID()"
+            placeholder="danelis_ru"
+          />
+          <span class="error" id="uid-error"></span>
+        </td>
+
+        <td class="right-align"><label for="pword">Password:</label></td>
+        <td>
+          <input
+            type="password"
+            id="pword"
+            name="pword"
+            minlength="8"
+            required
+            title="≥8 chars; include upper, lower, digit, special; no spaces/quotes; must not contain User ID"
+            onblur="validatePword()"
+            oninput="validatePword()"
+            onfocus="validatePword()"
+            placeholder="StrongPass#7"
+          />
+          <span class="error" id="pword1-error"></span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><label for="pword2">Re-enter Password:</label></td>
+        <td>
+          <input
+            type="password"
+            id="pword2"
+            name="pword2"
+            minlength="8"
+            required
+            title="Must match password exactly"
+            onblur="confirmPword()"
+            oninput="confirmPword()"
+            onfocus="confirmPword()"
+            placeholder="StrongPass#7"
+          />
+          <span class="error" id="pword2-error"></span>
+        </td>
+
+        <td class="right-align">Insurance Status:</td>
+        <td>
+          <label><input type="radio" name="insurance" value="Yes" required> Yes</label>
+          <label><input type="radio" name="insurance" value="No"> No</label>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><label for="insNum">Insurance Number:</label></td>
+        <td>
+          <input
+            type="text"
+            id="insNum"
+            name="insNum"
+            maxlength="30"
+            title="30 characters max"
+            placeholder="ABC123456"
+            onblur="validateInsNum && validateInsNum()"
+          />
+          <span class="error" id="insNum-error"></span>
+        </td>
+
+        <td class="right-align"><label for="insCarrier">Insurance Carrier:</label></td>
+        <td>
+          <input
+            type="text"
+            id="insCarrier"
+            name="insCarrier"
+            maxlength="30"
+            title="Carrier name"
+            placeholder="Blue Cross Blue Shield"
+            onblur="validateInsCarrier && validateInsCarrier()"
+          />
+          <span class="error" id="insCarrier-error"></span>
+        </td>
+      </tr>
+
+      <!-- Patient Information -->
+      <tr><td colspan="4" class="left-align"><strong>Patient Information</strong></td></tr>
+      <tr>
+        <td class="right-align"><label for="fname">First Name:</label></td>
+        <td>
+          <input
+            type="text"
+            name="fname"
+            id="fname"
+            minlength="1"
+            maxlength="30"
+            required
+            title="Letters, apostrophes, and dashes only (1–30)"
+            pattern="[A-Za-z'-]{1,30}"
+            onblur="validateFname()"
+            placeholder="Ana-María"
+          />
+          <span class="error" id="fname-error"></span>
+        </td>
+
+        <td class="right-align"><label for="mini">Middle Initial:</label></td>
+        <td>
+          <input
+            type="text"
+            name="mini"
+            id="mini"
+            maxlength="1"
+            title="Single letter (optional)"
+            pattern="[A-Za-z]?"
+            onblur="validateMini()"
+            placeholder="M"
+          />
+          <span class="error" id="mini-error"></span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><label for="lname">Last Name:</label></td>
+        <td>
+          <input
+            type="text"
+            name="lname"
+            id="lname"
+            minlength="1"
+            maxlength="30"
+            required
+            title="Letters, apostrophes, and dashes only (1–30)"
+            pattern="[A-Za-z'-]{1,30}"
+            onblur="validateLname()"
+            placeholder="O’Neil"
+          />
+          <span class="error" id="lname-error"></span>
+        </td>
+
+        <td class="right-align"><label for="dob">Date of Birth:</label></td>
+        <td>
+          <input
+            type="date"
+            id="dob"
+            name="dob"
+            onblur="validateDob()"
+            required
+            title="Cannot be in the future; realistic age (0–120)"
+          />
+          <span class="error" id="dob-error"></span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><label for="email">Email:</label></td>
+        <td>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            title="Must contain @ and a domain; no spaces"
+            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,20}$"
+            onblur="validateEmail()"
+            placeholder="name@uh.edu"
+          />
+          <span class="error" id="email-error"></span>
+        </td>
+
+        <td class="right-align"><label for="ssn">Social Security:</label></td>
+        <td>
+          <input
+            type="password"
+            id="ssn"
+            name="ssn"
+            minlength="9"
+            maxlength="11"
+            required
+            title="Use ###-##-#### or 9–11 digits"
+            placeholder="123-45-6789"
+            pattern="^\d{3}-\d{2}-\d{4}$|^\d{9,11}$"
+            onblur="validateSsn()"
+          />
+          <span class="error" id="ssn-error"></span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><label for="address1">Address Line 1:</label></td>
+        <td colspan="3">
+          <input
+            type="text"
+            name="address1"
+            id="address1"
+            minlength="2"
+            maxlength="30"
+            required
+            title="Please enter your street address"
+            placeholder="4800 Calhoun Rd"
+            onblur="validateAddress1()"
+            class="full"
+          />
+          <span class="error" id="address1-error"></span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><label for="address2">Address Line 2:</label></td>
+        <td colspan="3">
+          <input
+            type="text"
+            name="address2"
+            id="address2"
+            maxlength="30"
+            title="Apt, suite, or building (optional)"
+            placeholder="Apt 215"
+            onblur="validateAddress2()"
+            class="full"
+          />
+          <span class="error" id="address2-error"></span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><label for="city">City:</label></td>
+        <td>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            maxlength="30"
+            required
+            title="Letters and spaces only"
+            pattern="[A-Za-z ]{1,30}"
+            onblur="validateCity()"
+            placeholder="Houston"
+          />
+          <span class="error" id="city-error"></span>
+        </td>
+
+        <td class="right-align"><label for="state">State:</label></td>
+        <td>
+          <select
+            name="state"
+            id="state"
+            required
+            title="Select a state (cannot be blank)"
+            onblur="validateState()"
+          >
+            <!-- NULL / placeholder entry (not a real state) -->
+            <option value="" disabled selected>Select a State</option>
+
+            <!-- 50 states + DC + PR -->
+            <option value="AL">Alabama</option>
+            <option value="AK">Alaska</option>
+            <option value="AZ">Arizona</option>
+            <option value="AR">Arkansas</option>
+            <option value="CA">California</option>
+            <option value="CO">Colorado</option>
+            <option value="CT">Connecticut</option>
+            <option value="DE">Delaware</option>
+            <option value="DC">District Of Columbia</option>
+            <option value="FL">Florida</option>
+            <option value="GA">Georgia</option>
+            <option value="HI">Hawaii</option>
+            <option value="ID">Idaho</option>
+            <option value="IL">Illinois</option>
+            <option value="IN">Indiana</option>
+            <option value="IA">Iowa</option>
+            <option value="KS">Kansas</option>
+            <option value="KY">Kentucky</option>
+            <option value="LA">Louisiana</option>
+            <option value="ME">Maine</option>
+            <option value="MD">Maryland</option>
+            <option value="MA">Massachusetts</option>
+            <option value="MI">Michigan</option>
+            <option value="MN">Minnesota</option>
+            <option value="MS">Mississippi</option>
+            <option value="MO">Missouri</option>
+            <option value="MT">Montana</option>
+            <option value="NE">Nebraska</option>
+            <option value="NV">Nevada</option>
+            <option value="NH">New Hampshire</option>
+            <option value="NJ">New Jersey</option>
+            <option value="NM">New Mexico</option>
+            <option value="NY">New York</option>
+            <option value="NC">North Carolina</option>
+            <option value="ND">North Dakota</option>
+            <option value="OH">Ohio</option>
+            <option value="OK">Oklahoma</option>
+            <option value="OR">Oregon</option>
+            <option value="PA">Pennsylvania</option>
+            <option value="RI">Rhode Island</option>
+            <option value="SC">South Carolina</option>
+            <option value="SD">South Dakota</option>
+            <option value="TN">Tennessee</option>
+            <option value="TX">Texas</option>
+            <option value="UT">Utah</option>
+            <option value="VT">Vermont</option>
+            <option value="VA">Virginia</option>
+            <option value="WA">Washington</option>
+            <option value="WV">West Virginia</option>
+            <option value="WI">Wisconsin</option>
+            <option value="WY">Wyoming</option>
+            <option value="PR">Puerto Rico</option>
+          </select>
+          <span class="error" id="state-error"></span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><label for="zcode">ZIP Code:</label></td>
+        <td>
+          <input
+            type="text"
+            name="zcode"
+            id="zcode"
+            minlength="5"
+            maxlength="10"
+            required
+            title="5 digits or ZIP+4 (numbers and a dash only)"
+            placeholder="12345 or 12345-6789"
+            pattern="^\d{5}(-\d{4})?$"
+            onblur="validateZcode()"
+          />
+          <span class="error" id="zcode-error"></span>
+        </td>
+
+        <td class="right-align"><label for="phone">Phone Number:</label></td>
+        <td>
+          <input
+            type="text"
+            id="phone"
+            name="phone"
+            required
+            title="Format: 000-000-0000"
+            pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+            onblur="validatePhone()"
+            placeholder="713-555-1212"
+          />
+          <span class="error" id="phone-error"></span>
+        </td>
+      </tr>
+
+      <!-- Health Slider + Gender -->
+      <tr>
+        <td class="right-align">Health Slider:</td>
+        <td>
+          <input
+            type="range"
+            id="severity"
+            name="severity"
+            min="1" max="10" value="5"
+            title="Drag to indicate severity (1–10)"
+            oninput="updateSeverityLabel()"
+          />
+          <span id="severity-label">5</span>
+        </td>
+
+        <td class="right-align">Gender:</td>
+        <td>
+          <label><input type="radio" name="pgender" value="Male" required> Male</label>
+          <label><input type="radio" name="pgender" value="Female"> Female</label>
+          <label><input type="radio" name="pgender" value="Other"> Other</label>
+        </td>
+      </tr>
+
+      <!-- Medical Info -->
+      <tr><td colspan="4" class="center-align"><strong>Medical Information</strong></td></tr>
+      <tr>
+        <td class="right-align"><strong>Symptoms:</strong></td>
+        <td>
+          <label><input type="checkbox" name="symptoms[]" value="Fever"> Fever</label>
+          <label><input type="checkbox" name="symptoms[]" value="Cough"> Cough</label>
+          <label><input type="checkbox" name="symptoms[]" value="Headache"> Headache</label>
+          <label><input type="checkbox" name="symptoms[]" value="Nausea"> Nausea</label>
+          <label><input type="checkbox" name="symptoms[]" value="Fatigue"> Fatigue</label>
+        </td>
+
+        <td class="right-align"><strong>Medical History:</strong></td>
+        <td>
+          <label><input type="checkbox" name="history[]" value="Asthma"> Asthma</label>
+          <label><input type="checkbox" name="history[]" value="Diabetes"> Diabetes</label>
+          <label><input type="checkbox" name="history[]" value="Heart Disease"> Heart Disease</label>
+          <label><input type="checkbox" name="history[]" value="Allergies"> Allergies</label>
+          <label><input type="checkbox" name="history[]" value="Other"> Other</label>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><strong>Vaccinated?</strong></td>
+        <td>
+          <label><input type="radio" name="vaccinated" value="Yes" required> Yes</label>
+          <label><input type="radio" name="vaccinated" value="No"> No</label>
+        </td>
+
+        <td class="right-align"><strong>Vaccinations:</strong></td>
+        <td>
+          <label><input type="checkbox" name="vaccinations[]" value="COVID-19"> COVID-19</label>
+          <label><input type="checkbox" name="vaccinations[]" value="Influenza"> Influenza</label>
+          <label><input type="checkbox" name="vaccinations[]" value="MMR"> MMR</label>
+          <label><input type="checkbox" name="vaccinations[]" value="Varicella"> Varicella</label>
+        </td>
+      </tr>
+
+      <!-- Contact + Notes -->
+      <tr>
+        <td class="right-align"><strong>Preferred Contact:</strong></td>
+        <td colspan="3">
+          <label><input type="radio" name="contact" value="Mobile" required> Mobile</label>
+          <label><input type="radio" name="contact" value="Email"> Email</label>
+          <label><input type="radio" name="contact" value="SMS"> SMS</label>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="right-align"><strong>Other Notes:</strong></td>
+        <td colspan="3">
+          <textarea
+            id="notes"
+            name="notes"
+            rows="4"
+            cols="80"
+            required
+            title="At least 3 lines (~150 chars)"
+            placeholder="Describe current symptoms, medications, allergies…"
+            onblur="validateDesc()"
+          ></textarea>
+          <span class="error" id="notes-error"></span>
+        </td>
+      </tr>
+
+      <!-- Buttons -->
+      <tr>
+        <td colspan="4" class="center-align">
+          <!-- VALIDATE button (MISSO requirement) -->
+          <input
+            type="button"
+            name="validate"
+            id="validate"
+            value="Validate"
+            style="font-family: 'Segoe UI', Tahoma, sans-serif;"
+            onclick="validateEverything()"
+          >
+
+          <!-- Submit button enabled only when validateEverything() passes -->
+          <input
+            type="submit"
+            id="submit"
+            value="Submit"
+            disabled
+          >
+
+          <input type="reset" value="CLEAR AND START OVER" onclick="startOver()">
+
+          <!-- === REVIEW button (MISSO requirement) === -->
+          <input
+            type="button"
+            name="review"
+            id="review"
+            value="Review"
+            onclick="reviewInput()"
+          >
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <!-- === Dynamic Password Messages (place after buttons) === -->
+  <div class="pword-message" aria-live="polite">
+    <span id="msg1"></span><br/>
+    <span id="msg2"></span><br/>
+    <span id="msg3"></span><br/>
+    <span id="msg4"></span><br/>
+  </div>
+
+  <!-- === Dynamic Display of Input Data (MISSO) === -->
+  <center><p id="showInput"></p></center>
+
+  <!-- Optional: a nicer review container/table -->
+  <div id="reviewBlock" class="review hidden"></div>
+
+  <!-- ===== ALERT BOX ===== -->
+  <div id="alert-box">
+    <div id="alert-content">
+      <h4>Please fill out all required fields.</h4>
+      <button id="close-alert">OK</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p id="footer">&copy; 2025 Vital Point Health Care | <a href="contact.html">Contact Us!</a></p>
+  </footer>
+
+  <!-- JS -->
+  <script src="./hw3.js"></script>
+</body>
+</html>
